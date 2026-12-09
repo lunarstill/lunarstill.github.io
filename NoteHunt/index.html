@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Note Hunt — Guitar Fretboard Note Trainer</title>
+  <meta name="description" content="Learn the notes on the guitar fretboard. Pick the strings and tempo, find each note before the next bar, then hear it and see the correct fret.">
+  <link rel="icon" type="image/png" sizes="32x32" href="note-hunt-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="note-hunt.svg">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="graphics.js" defer></script>
+  <script src="trainer.js?v=5" defer></script>
+</head>
+<body>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) { return; }
+      }
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114973718', 'ym');
+
+    ym(114973718, 'init', {
+      ssr: true,
+      clickmap: true,
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114973718" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Note Hunt, go to trainer">
+        <img src="note-hunt.svg" width="33" height="33" alt="">
+        <span>Note Hunt</span>
+      </a>
+      <p id="practice-instruction">Find the note on the indicated string. Play it on the first beat of the next bar.</p>
+    </div>
+  </header>
+
+  <main id="trainer">
+    <div class="settings">
+      <div class="card string-card">
+        <span class="setting-icon" data-icon="strings" aria-hidden="true"></span>
+        <div id="strings" class="string-options" role="group" aria-label="Strings"></div>
+      </div>
+      <div class="card tempo-card">
+        <span class="setting-icon" data-icon="tempo" aria-hidden="true"></span>
+        <div class="range-row">
+          <input id="tempo" type="range" min="40" max="200" value="60" step="1" aria-label="Tempo">
+        </div>
+        <output id="tempo-value" for="tempo">60 BPM</output>
+      </div>
+    </div>
+
+    <section class="session" aria-label="Practice session" aria-describedby="practice-instruction">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="note-prompt">
+        <span id="next-note-label"></span>
+        <div class="note-line">
+          <strong id="note-name"><span class="start-hint">Press Start to see the next note</span></strong>
+          <span id="note-string"></span>
+        </div>
+      </div>
+      <div class="play-controls">
+        <button id="play" type="button" aria-keyshortcuts="Space"><span data-icon="play"></span><span id="play-label">Start</span></button>
+        <div id="beat-dots" role="img" aria-label="Four-beat metronome">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+    <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+
+    <details class="card fret-card" id="fret-card" open>
+      <summary>
+        <span class="when-open">Hide fretboard</span>
+        <span class="when-closed">Show fretboard</span>
+      </summary>
+      <div class="fretboard-body">
+        <canvas id="fretboard" role="img" aria-label="Guitar fretboard"></canvas>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <small>Copyright © 2026 Note Hunt</small>
+    <span aria-hidden="true">•</span>
+    <a href="contacts/">Contacts</a>
+  </footer>
+</body>
+</html>
